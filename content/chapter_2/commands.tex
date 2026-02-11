@@ -1,0 +1,26 @@
+% ============================================================================
+% Chapter 2: Title Commands
+% ============================================================================
+% Each chapter defines three title variants:
+%   \chTwoTitle     — Full title displayed on the chapter title page.
+%   \chTwoTocTitle  — Shortened title for the Table of Contents.
+%   \chTwoHeader    — Short title for the running page header.
+%
+% Usage in the chapter file:
+%   \chapter[\chTwoTocTitle]{\chTwoTitle}
+%   \chaptermark{\chTwoHeader}
+%
+% These are declared as \DeclareRobustCommand so they survive being written
+% to auxiliary files (.toc, .aux) without expanding prematurely.
+% ============================================================================
+
+\DeclareRobustCommand{\chTwoTitle}{Your Second Chapter Title Here}
+\DeclareRobustCommand{\chTwoTocTitle}{Chapter 2 Short Title}
+\DeclareRobustCommand{\chTwoHeader}{Chapter 2 Short Title}
+
+% ---------------------------------------------------------------------------
+% Add any chapter-specific commands below. For example:
+%
+% \newcommand{\Mij}{\mathsf{M}_{ij}}
+% \newcommand{\Wij}{\mathsf{W}_{ij}}
+% ---------------------------------------------------------------------------

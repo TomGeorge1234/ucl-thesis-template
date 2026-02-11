@@ -1,0 +1,122 @@
+% ============================================================================
+% Preamble: Additional Settings and Custom Commands
+% ============================================================================
+% This file is loaded after the document class and contains:
+%   1. Package and float settings (via \input)
+%   2. Hyperref / PDF metadata configuration
+%   3. Section numbering and ToC depth settings
+%   4. Custom commands and shortcuts (math, theorems, utilities)
+%   5. Cleveref configuration for appendix cross-references
+%   6. Chapter-specific command files (title commands live with each chapter)
+% ============================================================================
+
+
+% ------ Load packages and float settings ------
+\input{settings/main_packages}
+\input{settings/float_settings}
+
+
+% ------ PDF metadata and hyperlinks ------
+% Update these fields with your thesis details.
+\hypersetup{
+    pdftitle={Your Thesis Title},
+    pdfauthor={Your Name},
+    pdfsubject={Your Subject Area},
+    pdfkeywords={keyword1, keyword2, keyword3},
+    hidelinks,          % Hides coloured link borders (cleaner for print)
+    breaklinks=true,    % Allows line breaks within links
+}
+
+
+% ------ Section numbering and ToC depth ------
+\setcounter{secnumdepth}{2}   % Number down to \subsection
+\setcounter{tocdepth}{2}      % Show down to \subsection in the ToC
+\setcounter{chapter}{-1}      % Makes the Introduction "Chapter 0"
+                               % Remove this line if you want Introduction = Chapter 1
+
+
+% ============================================================================
+% Custom Commands and Shortcuts
+% ============================================================================
+% Add your own frequently-used commands here. These are available globally
+% across all chapters. For chapter-specific commands, use the commands.tex
+% file in each chapter's folder instead.
+% ============================================================================
+
+% --- Math shortcuts ---
+% Bold vectors (e.g., \bx for \mathbf{x})
+% \newcommand{\bx}{\mathbf{x}}
+% \newcommand{\by}{\mathbf{y}}
+% \newcommand{\bz}{\mathbf{z}}
+
+% --- Math operators ---
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% --- Theorem environments ---
+% Numbered by section (e.g., Theorem 1.2.1). All share one counter.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Coloured note boxes (useful during drafting) ---
+% Usage: \nb{label}{color}{text}  e.g., \nb{TODO}{red}{Fix this section}
+\newcommand{\nb}[3]{%
+    {\colorbox{#2}{\bfseries\sffamily\scriptsize\textcolor{white}{#1}}}%
+    {\textcolor{#2}{\sf\small{#3}}}%
+}
+\newcommand{\addcitation}{\nb{cite}{blue}{}}
+
+% --- Checkbox command (for declaration forms) ---
+\newcommand{\checkbox}[1]{%
+    \ifstrequal{#1}{Checked}{\Large$\boxtimes$}{\Large$\square$}%
+}
+
+% --- Custom colours (for figures, highlights, etc.) ---
+\definecolor{myGreen}{rgb}{0.1289,0.7891,0.5508}
+\definecolor{myBlue}{rgb}{0.2539,0.5625,0.6484}
+\definecolor{myPurple}{rgb}{0.6757,0.5820,0.7382}
+\definecolor{myTeal}{rgb}{0.4960,0.7695,0.7773}
+\definecolor{myLime}{rgb}{0.8828,0.9336,0.4921}
+
+
+% ============================================================================
+% Cleveref: Appendix Cross-Reference Formatting
+% ============================================================================
+% These ensure that \Cref to appendix sections displays as "Appendix B.3"
+% rather than "Section B.3". The aliases are activated in appendix/appendix.tex.
+% ============================================================================
+\Crefname{appchapter}{Appendix}{Appendices}
+
+\crefformat{appsection}{appendix~#1}
+\Crefformat{appsection}{Appendix~#1}
+
+\crefformat{appsubsection}{appendix~#1}
+\Crefformat{appsubsection}{Appendix~#1}
+
+\crefformat{appsubsubsection}{appendix~#1}
+\Crefformat{appsubsubsection}{Appendix~#1}
+
+
+% ============================================================================
+% Load Chapter-Specific Commands
+% ============================================================================
+% Each chapter defines its own title commands (and optionally other shortcuts)
+% in a commands.tex file within its folder. These are loaded here so that
+% the commands are available when thesis.tex processes the \chapter calls.
+% ============================================================================
+\input{content/chapter_1/commands}
+\input{content/chapter_2/commands}
+
+
+% --- Typography tuning ---
+\sloppy         % Prefer underfull lines over overfull (avoids text bleeding into margins)
+\raggedbottom   % Don't stretch vertical spacing to fill pages

@@ -1,0 +1,45 @@
+% ============================================================================
+% Chapter 2
+% ============================================================================
+% This file contains the main body of Chapter 2.
+%
+% The \chapter command uses three title variants defined in commands.tex:
+%   - \chTwoTitle    : Full title (displayed on the chapter's opening page)
+%   - \chTwoTocTitle : Short title (used in the Table of Contents)
+%   - \chTwoHeader   : Header title (used in the running page headers)
+% ============================================================================
+
+\chapter[\chTwoTocTitle]{\chTwoTitle}
+\chaptermark{\chTwoHeader}
+\label{ch:two}
+
+\section*{Summary}\label{sec:ch2-summary}
+\blindtext
+
+\section{Introduction}\label{sec:ch2-intro}
+% Cross-reference other chapters like this: ``As discussed in \Cref{ch:one}...''
+\blindtext
+
+\section{Methods}\label{sec:ch2-methods}
+% Example of a multi-line equation environment:
+%
+% \begin{align}
+%     \mathbf{y} &= \mathbf{W} \mathbf{x} + \mathbf{b} \label{eq:ch2-linear} \\
+%     \hat{\mathbf{y}} &= \sigma(\mathbf{y}) \label{eq:ch2-activation}
+% \end{align}
+\blindtext
+
+\section{Results}\label{sec:ch2-results}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{content/chapter_2/figures/example_figure.png}
+    \caption[Short caption for List of Figures]{%
+        Detailed caption for the figure in Chapter 2.}
+    \label{fig:ch2-example}
+\end{figure}
+
+\blindtext
+
+\section{Discussion}\label{sec:ch2-discussion}
+\blindtext

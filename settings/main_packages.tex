@@ -1,0 +1,121 @@
+% ============================================================================
+% Package Imports
+% ============================================================================
+% All package loading happens here. This file is \input from preamble.tex.
+%
+% Packages are grouped by function. Add new packages to the relevant section
+% or create a new section if none fits.
+% ============================================================================
+
+
+% --- Core document packages ---
+\usepackage{blindtext}              % Generates placeholder text (\blindtext). Remove once you have real content.
+\usepackage{emptypage}              % Suppresses headers/footers on intentionally blank pages.
+\usepackage[T1]{fontenc}            % Modern font encoding for correct hyphenation and accented characters.
+\usepackage[utf8]{inputenc}         % Allows direct input of UTF-8 characters (e.g., é, ö).
+\usepackage{lmodern}                % Latin Modern font — high-quality replacement for Computer Modern.
+\usepackage{microtype}              % Subtle typographic improvements (character protrusion, font expansion).
+
+
+% --- Spacing and layout ---
+\usepackage{setspace}               % Commands for changing line spacing.
+\setstretch{1.5}                    % 1.5 line spacing (UCL requirement).
+\usepackage{pdflscape}              % Rotate individual pages to landscape (e.g., for wide tables).
+\usepackage{hyphenat}               % Provides \hyp{} for explicit hyphenation control.
+
+% Typography tuning
+\tolerance=1000                      % Allow slightly loose lines to avoid overfull hboxes.
+\emergencystretch=\maxdimen
+\hyphenpenalty=1000
+
+
+% --- Graphics and figures ---
+\usepackage{xcolor}                  % Colour support (named colours, \definecolor, \colorbox).
+\usepackage{graphicx}               % The essential package for \includegraphics.
+\usepackage{float}                  % Improved float placement; provides [H] specifier.
+\usepackage{wrapfig}                % Allows text to wrap around figures.
+\usepackage[format=plain,font=small,labelfont=bf]{caption}
+                                    % Customises figure/table captions (small font, bold labels).
+
+
+% --- Tables ---
+\usepackage{booktabs}               % Professional tables: \toprule, \midrule, \bottomrule.
+\usepackage{tabularx}               % Tables with flexible-width columns.
+\usepackage{longtable}              % Tables that can span multiple pages.
+\usepackage{ltablex}                % Combines longtable + tabularx features.
+\usepackage{multirow}               % Table cells spanning multiple rows.
+\usepackage{threeparttable}         % Tables with structured notes below.
+
+
+% --- Mathematics ---
+\usepackage{amssymb}                % Extended math symbol collection.
+\usepackage{amsmath}                % Core math environments and commands.
+\usepackage{amsthm}                 % Tools for defining theorem environments.
+\usepackage{mathtools}              % Extension of amsmath with extra tools and fixes.
+
+
+% --- Symbols and text ---
+\usepackage{gensymb}                % Generic symbols: \degree, \celsius, \ohm, etc.
+\usepackage{textcomp}               % Extra text symbols: \textcopyright, \texteuro, etc.
+
+
+% --- Algorithms ---
+\usepackage{algorithm}              % Float environment for algorithms.
+\usepackage{algpseudocode}          % Pseudocode typesetting within algorithm floats.
+
+
+% --- Lists ---
+\usepackage{enumitem}               % Extensive customisation for itemize/enumerate/description.
+\usepackage{etoolbox}               % Programming utilities; used by many other packages.
+
+
+% --- Code highlighting (optional) ---
+% Uncomment the line below if you need syntax-highlighted code blocks.
+% Note: pythonhighlight is not a standard CTAN package — you may need to
+% include the .sty file manually or use the minted/listings package instead.
+% \usepackage{pythonhighlight}
+
+
+% ============================================================================
+% Bibliography (biblatex + biber)
+% ============================================================================
+\usepackage[
+    backend=biber,          % Use biber for bibliography processing (not bibtex).
+    style=authoryear,       % Author-year citation style (e.g., Smith, 2024).
+    sorting=nyt,            % Sort by name, year, title.
+    defernumbers=true,      % Defer number assignment (for split bibliographies).
+    maxcitenames=1,         % Max authors shown in \textcite/\parencite before "et al."
+    maxbibnames=99,         % Show all authors in the bibliography list.
+    uniquename=false,       % Don't disambiguate authors with first names.
+    uniquelist=false,       % Don't extend author lists for disambiguation.
+    dashed=false,           % Don't replace repeated authors with dashes.
+    doi=true,               % Show DOIs in the bibliography.
+    url=true,               % Show URLs in the bibliography.
+]{biblatex}
+\addbibresource{bibliography.bib}   % Path to the bibliography file.
+\renewcommand*{\bibfont}{\small}    % Use a smaller font for bibliography entries.
+
+% If a DOI is present, suppress the URL and eprint fields (avoids redundancy).
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map[overwrite]{
+      \step[fieldsource=doi, final]
+      \step[fieldset=url, null]
+      \step[fieldset=eprint, null]
+    }
+  }
+}
+\usepackage{xurl}                   % Allows URLs to break at any character.
+
+
+% ============================================================================
+% Cross-referencing and hyperlinks
+% ============================================================================
+\usepackage{hyperref}               % Clickable cross-references and URLs.
+\usepackage{cleveref}               % Intelligent cross-references (\Cref auto-prefixes).
+\usepackage{tocbibind}              % Adds bibliography, index, etc. to the ToC.
+
+
+% --- Warning suppression ---
+\usepackage{silence}
+\WarningFilter{caption}{The option `hypcap=true' will be ignored}

@@ -1,0 +1,85 @@
+% ============================================================================
+% Chapter 1
+% ============================================================================
+% This file contains the main body of Chapter 1.
+%
+% The \chapter command uses three title variants defined in commands.tex:
+%   - \chOneTitle    : Full title (displayed on the chapter's opening page)
+%   - \chOneTocTitle : Short title (used in the Table of Contents)
+%   - \chOneHeader   : Header title (used in the running page headers)
+%
+% Structure tips:
+%   - Start with a brief \section*{Summary} (unnumbered) before the introduction.
+%   - Use \section{...} and \subsection{...} for numbered sections.
+%   - Place figures in the content/chapter_1/figures/ directory.
+%   - Cross-reference other chapters with \Cref{ch:two}, figures with \Cref{fig:...}.
+% ============================================================================
+
+\chapter[\chOneTocTitle]{\chOneTitle}
+\chaptermark{\chOneHeader}
+\label{ch:one}
+
+\section*{Summary}\label{sec:ch1-summary}
+% Write a brief (one-paragraph) summary of this chapter here. This appears
+% before the numbered sections and gives the reader a preview of the content.
+\blindtext
+
+\section{Introduction}\label{sec:ch1-intro}
+% Introduce the topic of this chapter. Motivate the research question and
+% explain how it fits within the broader thesis narrative.
+\blindtext
+
+\section{Background}\label{sec:ch1-background}
+% Review relevant prior work. Use \textcite{} for inline citations (e.g.,
+% ``\textcite{einstein1905} showed that...'') and \parencite{} for
+% parenthetical citations (e.g., ``...as shown previously \parencite{einstein1905}'').
+\blindtext
+
+\section{Methods}\label{sec:ch1-methods}
+% Describe your methodology in detail. Include equations where appropriate:
+%
+% \begin{equation}\label{eq:ch1-example}
+%     E = mc^2
+% \end{equation}
+%
+% Reference equations with \Cref{eq:ch1-example}.
+\blindtext
+
+\section{Results}\label{sec:ch1-results}
+% Present your findings. Include figures and tables as needed.
+
+% --- Example figure ---
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{content/chapter_1/figures/example_figure.png}
+    \caption[Short caption for List of Figures]{%
+        A longer, more detailed caption describing what this figure shows.
+        \textbf{(a)} Description of panel a.
+        \textbf{(b)} Description of panel b.}
+    \label{fig:ch1-example}
+\end{figure}
+
+As shown in \Cref{fig:ch1-example}, the results demonstrate that\ldots
+
+\blindtext
+
+% --- Example table ---
+\begin{table}[!htbp]
+    \centering
+    \caption[Short caption for List of Tables]{A longer caption describing the table contents.}
+    \label{tab:ch1-example}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Parameter} & \textbf{Value} & \textbf{Units} \\
+        \midrule
+        Learning rate      & 0.001          & --             \\
+        Batch size         & 64             & --             \\
+        Epochs             & 100            & --             \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Discussion}\label{sec:ch1-discussion}
+% Interpret your results. Discuss implications, limitations, and connections
+% to the broader thesis.
+\blindtext

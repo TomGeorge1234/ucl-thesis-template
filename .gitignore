@@ -1,0 +1,69 @@
+# ============================================================================
+# LaTeX build artifacts
+# ============================================================================
+# These are generated during compilation and should not be committed.
+# The build/ directory (configured via .latexmkrc) contains all output.
+# ============================================================================
+
+# Build output directory
+build/
+
+# Core LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Bibliography
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Index
+*.idx
+*.ilg
+*.ind
+*.ist
+
+# Glossary
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+
+# latexmk
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Misc
+*.nav
+*.pre
+*.snm
+*.vrb
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~

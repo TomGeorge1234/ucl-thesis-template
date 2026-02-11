@@ -1,0 +1,35 @@
+% ============================================================================
+% Master Appendix File
+% ============================================================================
+% This file is the entry point for all appendices. It is included from
+% thesis.tex after the \appendix command, which switches numbering to
+% A, B, C, etc.
+%
+% Each chapter's appendix is kept in its own folder alongside the chapter,
+% then \input'd here. This keeps supplementary material co-located with
+% the chapter it belongs to.
+%
+% The cleveref aliases below ensure that cross-references to appendix
+% sections display as "Appendix A.1" rather than "Section A.1".
+% ============================================================================
+
+% Activate appendix-style cross-references for cleveref
+\crefalias{chapter}{appchapter}
+\crefalias{section}{appsection}
+\crefalias{subsection}{appsubsection}
+\crefalias{subsubsection}{appsubsubsection}
+
+
+% --- Appendix for Chapter 1 ---
+\chapter{Appendix to \Cref{ch:one}} \label{appx:ch1}
+\input{content/chapter_1/appendix}
+
+% --- Appendix for Chapter 2 ---
+\chapter{Appendix to \Cref{ch:two}} \label{appx:ch2}
+\input{content/chapter_2/appendix}
+
+% --- UCL Publication Declarations (if applicable) ---
+% Uncomment the following lines if your thesis includes published work
+% and you need to include UCL Research Paper Declaration Forms.
+% \chapter{UCL Research Paper Declaration Forms} \label{appx:declarations}
+% \input{content/publications/declaration}

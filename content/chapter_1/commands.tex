@@ -1,0 +1,27 @@
+% ============================================================================
+% Chapter 1: Title Commands
+% ============================================================================
+% Each chapter defines three title variants:
+%   \chOneTitle     — Full title displayed on the chapter title page.
+%   \chOneTocTitle  — Shortened title for the Table of Contents.
+%   \chOneHeader    — Short title for the running page header.
+%
+% Usage in the chapter file:
+%   \chapter[\chOneTocTitle]{\chOneTitle}
+%   \chaptermark{\chOneHeader}
+%
+% These are declared as \DeclareRobustCommand so they survive being written
+% to auxiliary files (.toc, .aux) without expanding prematurely.
+% ============================================================================
+
+\DeclareRobustCommand{\chOneTitle}{Your First Chapter Title Here}
+\DeclareRobustCommand{\chOneTocTitle}{Chapter 1 Short Title}
+\DeclareRobustCommand{\chOneHeader}{Chapter 1 Short Title}
+
+% ---------------------------------------------------------------------------
+% Add any chapter-specific commands below. For example, frequently used
+% symbols or abbreviations that only appear in this chapter:
+%
+% \newcommand{\mymethod}{MethodName\xspace}
+% \newcommand{\va}{\mathbf{a}}
+% ---------------------------------------------------------------------------
