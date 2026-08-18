@@ -4,6 +4,8 @@ A clean, modular LaTeX template for UCL MRes, MPhil, and PhD theses. Based on th
 
 The template is designed to be highly modular — each chapter is self-contained in its own directory with separate files for content, commands, appendix material, and figures. This makes it well suited for large thesis documents where keeping everything in a single file becomes unwieldy.
 
+![Preview of the compiled thesis](thesis.png)
+
 ## Quick Start
 
 1. **Clone the repository**
